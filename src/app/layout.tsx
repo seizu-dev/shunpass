@@ -23,14 +23,17 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
   title: '旬パス',
   description: DESCRIPTION,
+  // トップだけは '/' を metadataBase 基準で解決すると末尾スラッシュ付き
+  // (https://seizu.dev/shunpass/) になり、Next が末尾スラッシュなしへ転送する URL を
+  // canonical に指してしまう。sitemap と同じ末尾スラッシュなしの絶対 URL を直接渡す。
   alternates: {
-    canonical: '/',
+    canonical: siteConfig.siteUrl,
   },
   openGraph: {
     type: 'website',
     siteName: '旬パス',
     locale: 'ja_JP',
-    url: '/',
+    url: siteConfig.siteUrl,
     title: '旬パス',
     description: DESCRIPTION,
   },
